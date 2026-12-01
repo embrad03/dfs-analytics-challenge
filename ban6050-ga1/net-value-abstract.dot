@@ -1,0 +1,37 @@
+digraph G {
+  rankdir=LR; nodesep=0.35; ranksep=0.7;
+  node [shape=ellipse, style=filled, fillcolor="#C5D5EE", color="#4A6FA5", fontname="Helvetica-Bold", fontsize=12, penwidth=1.4];
+  edge [color="#444444", arrowsize=0.7];
+
+  mkt [label="Marketing\nStrategy"];
+  inc [label="Incentive Level"];
+  pol [label="Approval Policy"];
+  cap [label="Review Capacity"];
+  vol [label="Applicant Volume"];
+  qual [label="Applicant Quality"];
+  work [label="Review Workload"];
+  fric [label="Customer Friction"];
+  good [label="Good Customers\nAcquired"];
+  bad [label="Fraud Approved"];
+  vpc [label="Value per\nCustomer"];
+  lpf [label="Loss per Fraud"];
+  cpr [label="Cost per Review"];
+  paid [label="Incentives Paid"];
+  rev [label="Customer Value"];
+  fl [label="Fraud Losses"];
+  ac [label="Acquisition Costs"];
+  oc [label="Operating Costs"];
+  net [label="Net Value"];
+
+  mkt -> vol; inc -> vol; mkt -> qual; inc -> qual;
+  vol -> work; pol -> work;
+  work -> fric; cap -> fric;
+  vol -> good; qual -> good; pol -> good; fric -> good;
+  vol -> bad; qual -> bad; pol -> bad;
+  good -> rev; vpc -> rev;
+  bad -> fl; lpf -> fl;
+  inc -> paid; good -> paid; bad -> paid;
+  mkt -> ac; paid -> ac;
+  work -> oc; cpr -> oc;
+  rev -> net; fl -> net; ac -> net; oc -> net;
+}

@@ -1,0 +1,8 @@
+Archive.zip
+*.zip
+data/
+.DS_Store
+__pycache__/
+reflection/
+innovation-in-action/
+knowledge/

@@ -1,0 +1,67 @@
+digraph G {
+  rankdir=LR; nodesep=0.25; ranksep=0.55; splines=true;
+  node [shape=ellipse, style=filled, fillcolor="#C5D5EE", color="#4A6FA5", fontname="Helvetica-Bold", fontsize=11, penwidth=1.4];
+  edge [color="#444444", arrowsize=0.7];
+
+  // decisions DFS controls (gold)
+  node [fillcolor="#F2DFA7", color="#A07E2E"];
+  thr [label="Approve / Review /\nDecline Thresholds"];
+  media [label="Media Spend"];
+  rr [label="Referral Reward\n($50 vs $100)"];
+  copy [label="Ad Copy\n(\"open in minutes\")"];
+  mix [label="Channel / Creator\nMix"];
+  cap [label="Review Capacity"];
+
+  // uncertainties (gray)
+  node [fillcolor="#E3E3E3", color="#777777"];
+  fshare [label="True Fraud Share\nof Applications"];
+  vpa [label="Value per\nLegitimate Account"];
+  incr [label="Incrementality"];
+  lpf [label="Loss per Fraud\nAccount ($1,200)"];
+  cpr [label="Cost per Review"];
+  cpc [label="Cost per Call"];
+  bonus [label="Bonus Amount ($200)"];
+
+  // calculated (blue)
+  node [fillcolor="#C5D5EE", color="#4A6FA5"];
+  apps [label="Total Applications"];
+  legapps [label="Legitimate\nApplications"];
+  fapps [label="Fraudulent\nApplications"];
+  lar [label="Legitimate\nApproval Rate"];
+  fcr [label="Fraud Catch Rate"];
+  rv [label="Review Volume"];
+  wait [label="Decision Wait Time"];
+  ab [label="Abandonment Rate"];
+  calls [label="Call Volume"];
+  legacc [label="Legitimate Accounts\nFunded"];
+  facc [label="Fraudulent Accounts\nApproved"];
+  bpaid [label="Bonuses Paid"];
+  rpaid [label="Referral Rewards\nPaid"];
+  cv [label="Customer Value"];
+  fl [label="Fraud Loss"];
+  ac [label="Acquisition Cost"];
+  oc [label="Operating Cost"];
+  net [label="Net Campaign\nValue", fillcolor="#2E4A7D", fontcolor="white", color="#1B2F52", fontsize=13];
+
+  media -> apps; rr -> apps; copy -> apps; mix -> apps;
+  mix -> fshare; rr -> fshare;
+  apps -> legapps; apps -> fapps; fshare -> legapps; fshare -> fapps;
+  thr -> lar; thr -> fcr; thr -> rv; apps -> rv;
+  rv -> wait; cap -> wait;
+  wait -> ab; wait -> calls; copy -> calls;
+  legapps -> legacc; lar -> legacc; ab -> legacc;
+  fapps -> facc; fcr -> facc;
+  legacc -> cv; vpa -> cv; incr -> cv;
+  facc -> fl; lpf -> fl;
+  bonus -> bpaid; legacc -> bpaid; facc -> bpaid;
+  rr -> rpaid; legacc -> rpaid; facc -> rpaid;
+  media -> ac; bpaid -> ac; rpaid -> ac;
+  rv -> oc; cpr -> oc; calls -> oc; cpc -> oc;
+  cv -> net; fl -> net; ac -> net; oc -> net;
+
+  subgraph cluster_legend { label="Key"; fontname="Helvetica"; fontsize=10; color="#BBBBBB"; rank=sink;
+    k1 [label="DFS decision", fillcolor="#F2DFA7", color="#A07E2E", fontsize=9];
+    k2 [label="Uncertain input", fillcolor="#E3E3E3", color="#777777", fontsize=9];
+    k3 [label="Calculated", fontsize=9];
+  }
+}
