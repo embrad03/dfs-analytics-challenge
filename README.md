@@ -24,6 +24,10 @@ Full write-up: [`analysis/case-b/case-b-findings.md`](analysis/case-b/case-b-fin
 | `notes/` | How Case B changed the team's Case A scope, and prep for the professional session |
 | `ban6050-ga1/` | BAN 6050 Group Assignment I: influence diagrams for the net value decision |
 
+### A note on the scripts
+
+The scripts in `analysis/case-b/scripts/` are kept for reference, to show how the numbers in the findings were produced. They won't run as-is: they point to file paths from the original working environment, and `econ.py` and `sim.py` read intermediate tables (`segw`, `fl`, `rte`) that were built during the analysis and aren't recreated here. The Case B dataset they read is also not included.
+
 ## Not included
 
 The case prompts, background readings and the Case B dataset (43 CSV tables, about 1.6 GB unzipped) were provided for the course and are not included here.
