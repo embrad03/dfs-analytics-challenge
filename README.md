@@ -19,14 +19,10 @@ Full write-up: [`analysis/case-b/case-b-findings.md`](analysis/case-b/case-b-fin
 
 | Folder | What's in it |
 | --- | --- |
-| `analysis/case-b/` | Case B findings, hypothesis scorecard, and Python scripts (`econ.py` policy economics, `sim.py` queue simulation, `q.py` queries) |
+| `analysis/case-b/` | Case B findings and hypothesis scorecard |
 | `presentation/` | Final presentation deck versions (v2 to v4) and the number sources and script for slides 1 to 7 |
 | `notes/` | How Case B changed the team's Case A scope, and prep for the professional session |
 | `ban6050-ga1/` | BAN 6050 Group Assignment I: influence diagrams for the net value decision |
-
-### A note on the scripts
-
-The scripts in `analysis/case-b/scripts/` are kept for reference, to show how the numbers in the findings were produced. They won't run as-is: they point to file paths from the original working environment, and `econ.py` and `sim.py` read intermediate tables (`segw`, `fl`, `rte`) that were built during the analysis and aren't recreated here. The Case B dataset they read is also not included.
 
 ## Not included
 
