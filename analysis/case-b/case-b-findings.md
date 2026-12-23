@@ -128,7 +128,6 @@ Cost per good funded account includes media, a $200 bonus at a 90% qualification
 - Fraud label = the latest investigation status as of Sep 30. "Confirmed" counts as fraud. A record with no label is not treated as legitimate.
 - Maturity adjustment uses chain-ladder completion factors by fraud type, from the lag between application and confirmation in Jan to Jun 2025 cohorts. Each confirmation is weighted by 1/F(type, age), with F floored at 0.10. Applications under 14 days old are excluded from segment rates.
 - Rule flags use only information available at application time: the running count of a code's uses since Jul 1, and device_distinct_emails_8w from application_decision_features.
-- Scripts are in [analysis/case-b/scripts](/mnt/project-files/analysis/case-b/scripts).
 
 ## 10. Caveats
 
